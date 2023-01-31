@@ -1,0 +1,36 @@
+package ua.com.foxminded.integerdivision;
+
+import static ua.com.foxminded.integerdivision.IntegerUtility.*;
+
+import java.util.ArrayList;
+
+public class IntegerDivision {
+
+    public DivisionResult divide(int dividend, int divisor) {
+        DivisionResult result = new DivisionResult(dividend, divisor);
+        int[] digitsOfDividend = splitToDigits(dividend);
+        int firstIncompleteDividendIndex = 1;
+        int incompleteDividend = digitsOfDividend[0];
+        while (incompleteDividend / divisor == 0) {
+            firstIncompleteDividendIndex++;
+            incompleteDividend = concatenate(incompleteDividend, digitsOfDividend[firstIncompleteDividendIndex]);
+        }
+        int quotient = incompleteDividend / divisor;
+        int reminder = incompleteDividend % divisor;
+        DivisionStep step = new DivisionStep(incompleteDividend, quotient * divisor);
+        ArrayList<DivisionStep> steps = new ArrayList<>();
+        steps.add(step);
+        for (int i = firstIncompleteDividendIndex; i < lengthOf(dividend); i++) {
+            incompleteDividend = concatenate(reminder, digitsOfDividend[i]);
+            quotient = concatenate(quotient, incompleteDividend / divisor);
+            reminder = incompleteDividend % divisor;
+            step = new DivisionStep(incompleteDividend, incompleteDividend - reminder);
+            steps.add(step);
+        }
+        result.setQuotient(quotient);
+        result.setRemainder(reminder);
+        result.setSteps(steps);
+        return result;
+    }
+
+}
