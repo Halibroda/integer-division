@@ -3,6 +3,7 @@ package ua.com.foxminded.integerdivision;
 import static ua.com.foxminded.integerdivision.IntegerUtility.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class IntegerDivision {
 
@@ -18,7 +19,7 @@ public class IntegerDivision {
         int quotient = incompleteDividend / divisor;
         int reminder = incompleteDividend % divisor;
         DivisionStep step = new DivisionStep(incompleteDividend, quotient * divisor);
-        ArrayList<DivisionStep> steps = new ArrayList<>();
+        List<DivisionStep> steps = new ArrayList<>();
         steps.add(step);
         for (int i = firstIncompleteDividendIndex; i < lengthOf(dividend); i++) {
             incompleteDividend = concatenate(reminder, digitsOfDividend[i]);
