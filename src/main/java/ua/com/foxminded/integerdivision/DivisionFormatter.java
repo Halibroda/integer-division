@@ -15,7 +15,7 @@ public class DivisionFormatter {
         formattedResult.append(calculateFirstLine(result));
         formattedResult.append(calculateSecondLine(result));
         formattedResult.append(calculateThirdLine(result));
-        for (int i = 1; i < lengthOf(result.getQuotient()); i++) {
+        for (int i = 1; i < countLengthOf(result.getQuotient()); i++) {
             formattedResult.append(calculateFirstSubtractionLine(result, i));
             formattedResult.append(calculateSecondSubtractLine(result, i));
             formattedResult.append(calculateThirdSubtractLine(result, i));
@@ -32,8 +32,8 @@ public class DivisionFormatter {
         int dividend = result.getDividend();
         int quotient = result.getQuotient();
         int subtrahend = result.getSteps().get(0).getMultiplication();
-        int numberOfWhitespaces = lengthOf(dividend) - lengthOf(subtrahend);
-        int numberOfHyphen = lengthOf(quotient);
+        int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(subtrahend);
+        int numberOfHyphen = countLengthOf(quotient);
         return (WHITESPACE + subtrahend + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
                 + repeat(numberOfHyphen, HYPHEN) + NEW_LINE);
     }
@@ -42,15 +42,15 @@ public class DivisionFormatter {
         int dividend = result.getDividend();
         int quotient = result.getQuotient();
         int subtrahend = result.getSteps().get(0).getMultiplication();
-        int numberOfWhitespaces = lengthOf(dividend) - lengthOf(subtrahend);
-        int numberOfHyphen = lengthOf(subtrahend);
+        int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(subtrahend);
+        int numberOfHyphen = countLengthOf(subtrahend);
         return (WHITESPACE + repeat(numberOfHyphen, HYPHEN) + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
                 + quotient + NEW_LINE);
     }
 
     private String calculateFirstSubtractionLine(DivisionResult result, int i) {
         int minuend = result.getSteps().get(i).getIncompleteDividend();
-        int numberOfWhitespaces = lengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
+        int numberOfWhitespaces = countLengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
         if (i > 0 && result.getSteps().get(i - 1).getMultiplication()
                 - result.getSteps().get(i - 1).getIncompleteDividend() == 0) {
             numberOfWhitespaces++;
@@ -60,7 +60,7 @@ public class DivisionFormatter {
 
     private String calculateSecondSubtractLine(DivisionResult result, int i) {
         int subtrahend = result.getSteps().get(i).getMultiplication();
-        int numberOfWhitespaces = lengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
+        int numberOfWhitespaces = countLengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
         if (i > 0 && result.getSteps().get(i - 1).getMultiplication()
                 - result.getSteps().get(i - 1).getIncompleteDividend() == 0) {
             numberOfWhitespaces++;
@@ -69,8 +69,8 @@ public class DivisionFormatter {
     }
 
     private String calculateThirdSubtractLine(DivisionResult result, int i) {
-        int subtrahendLenght = lengthOf(result.getSteps().get(i).getMultiplication());
-        int numberOfWhitespaces = lengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
+        int subtrahendLenght = countLengthOf(result.getSteps().get(i).getMultiplication());
+        int numberOfWhitespaces = countLengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
         if (i > 0 && result.getSteps().get(i - 1).getMultiplication()
                 - result.getSteps().get(i - 1).getIncompleteDividend() == 0) {
             numberOfWhitespaces++;
@@ -81,7 +81,7 @@ public class DivisionFormatter {
     private String calculateLastLine(DivisionResult result) {
         int dividend = result.getDividend();
         int reminder = result.getRemainder();
-        int numberOfWhitespaces = lengthOf(dividend) - lengthOf(reminder);
+        int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(reminder);
         return (repeat(numberOfWhitespaces + 1, WHITESPACE) + reminder);
     }
 

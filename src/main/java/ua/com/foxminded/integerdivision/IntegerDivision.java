@@ -21,7 +21,7 @@ public class IntegerDivision {
         DivisionStep step = new DivisionStep(incompleteDividend, quotient * divisor);
         List<DivisionStep> steps = new ArrayList<>();
         steps.add(step);
-        for (int i = firstIncompleteDividendIndex; i < lengthOf(dividend); i++) {
+        for (int i = firstIncompleteDividendIndex; i < countLengthOf(dividend); i++) {
             incompleteDividend = concatenate(reminder, digitsOfDividend[i]);
             quotient = concatenate(quotient, incompleteDividend / divisor);
             reminder = incompleteDividend % divisor;
