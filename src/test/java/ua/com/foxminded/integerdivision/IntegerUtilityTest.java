@@ -10,12 +10,12 @@ class IntegerUtilityTest {
 
     @Test
     void lengthOf_singleNumber_one() {
-        assertEquals(1, lengthOf(1));
+        assertEquals(1, countLengthOf(1));
     }
 
     @Test
     void lengthOf_threeNumbers_three() {
-        assertEquals(3, lengthOf(123));
+        assertEquals(3, countLengthOf(123));
     }
     
     @Test 
