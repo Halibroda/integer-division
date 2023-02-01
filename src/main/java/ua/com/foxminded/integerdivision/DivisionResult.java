@@ -55,7 +55,6 @@ public class DivisionResult {
             DivisionResult anotherDivisionResult = (DivisionResult) anObject;
             if (dividend == anotherDivisionResult.dividend && divisor == anotherDivisionResult.divisor
                     && quotient == anotherDivisionResult.quotient && remainder == anotherDivisionResult.remainder) {
-                System.out.print(anotherDivisionResult.steps.size());
                 if (steps.size() == anotherDivisionResult.steps.size()) {
                     for (int i = 0; i < steps.size(); i++) {
                         DivisionStep step = steps.get(i);
