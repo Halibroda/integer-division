@@ -4,20 +4,17 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class DivisionFormatterTest {
 
     private DivisionFormatter formatter = new DivisionFormatter();
-    private DivisionResult divisionResultNumberOne;
-    private DivisionResult divisionResultNumberTwo;
-
-    @BeforeEach
-    void setUpDivisionResultNumberOne() throws Exception {
-        divisionResultNumberOne = new DivisionResult(78945, 4);
-        divisionResultNumberOne.setQuotient(19736);
-        divisionResultNumberOne.setRemainder(1);
+    
+    @Test
+    void format_divisionResultNumberOne_correctLine() {
+        DivisionResult divisionResult = new DivisionResult(78945, 4);
+        divisionResult.setQuotient(19736);
+        divisionResult.setRemainder(1);
         ArrayList<DivisionStep> steps = new ArrayList<>();
         DivisionStep stepOne = new DivisionStep(7, 4);
         DivisionStep stepTwo = new DivisionStep(38, 36);
@@ -29,21 +26,17 @@ class DivisionFormatterTest {
         steps.add(stepThree);
         steps.add(stepFour);
         steps.add(stepFive);
-        divisionResultNumberOne.setSteps(steps);
+        divisionResult.setSteps(steps);
+        assertEquals("_78945|4\n" + " 4    |-----\n" + " -    |19736\n" + "_38\n" + " 36\n" + " --\n" + " _29\n"
+                + "  28\n" + "  --\n" + "  _14\n" + "   12\n" + "   --\n" + "   _25\n" + "    24\n" + "    --\n"
+                + "     1", formatter.format(divisionResult));
     }
 
     @Test
-    void format_divisionResultNumberOne_correctLine() {
-        assertEquals("_78945|4\n" + " 4    |-----\n" + " -    |19736\n" + "_38\n" + " 36\n" + " --\n" + " _29\n"
-                + "  28\n" + "  --\n" + "  _14\n" + "   12\n" + "   --\n" + "   _25\n" + "    24\n" + "    --\n"
-                + "     1", formatter.format(divisionResultNumberOne));
-    }
-
-    @BeforeEach
-    void setUpResultNumberTwo() throws Exception {
-        divisionResultNumberTwo = new DivisionResult(1111, 11);
-        divisionResultNumberTwo.setQuotient(101);
-        divisionResultNumberTwo.setRemainder(0);
+    void format_divisionResultNumberTwo_correctLine() {
+        DivisionResult divisionResult = new DivisionResult(1111, 11);
+        divisionResult.setQuotient(101);
+        divisionResult.setRemainder(0);
         ArrayList<DivisionStep> steps = new ArrayList<>();
         DivisionStep stepOne = new DivisionStep(11, 11);
         DivisionStep stepTwo = new DivisionStep(1, 0);
@@ -51,12 +44,8 @@ class DivisionFormatterTest {
         steps.add(stepOne);
         steps.add(stepTwo);
         steps.add(stepThree);
-        divisionResultNumberTwo.setSteps(steps);
-    }
-
-    @Test
-    void format_divisionResultNumberTwo_correctLine() {
+        divisionResult.setSteps(steps);
         assertEquals("_1111|11\n" + " 11  |---\n" + " --  |101\n" + "  _1\n" + "   0\n" + "   -\n" + "  _11\n"
-                + "   11\n" + "   --\n" + "    0", formatter.format(divisionResultNumberTwo));
+                + "   11\n" + "   --\n" + "    0", formatter.format(divisionResult));
     }
 }
