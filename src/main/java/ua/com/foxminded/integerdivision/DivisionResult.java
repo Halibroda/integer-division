@@ -55,16 +55,20 @@ public class DivisionResult {
             DivisionResult anotherDivisionResult = (DivisionResult) anObject;
             if (dividend == anotherDivisionResult.dividend && divisor == anotherDivisionResult.divisor
                     && quotient == anotherDivisionResult.quotient && remainder == anotherDivisionResult.remainder) {
-                if (steps.size() == anotherDivisionResult.steps.size()) {
+                if (steps.equals(anotherDivisionResult.steps)) {
+                    return true;
+                }
+                /*if (steps.size() == anotherDivisionResult.steps.size()) {
+                    
                     for (int i = 0; i < steps.size(); i++) {
                         DivisionStep step = steps.get(i);
                         DivisionStep anotherStep = anotherDivisionResult.steps.get(i);
                         if (!step.equals(anotherStep)) {
                             return false;
                         }
+                        return true;
                     }
-                    return true;
-                }
+                }*/
             }
         }
         return false;

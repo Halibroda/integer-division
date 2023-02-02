@@ -8,7 +8,7 @@ public class DivisionFormatter {
     private static final String UNDERSCORE = "_";
     private static final String HYPHEN = "-";
     private static final String VERTICAL_BAR = "|";
-    private static final String NEW_LINE = "\n";
+    private static final String NEW_LINE = System.lineSeparator();
 
     public String format(DivisionResult result) {
         StringBuilder formattedResult = new StringBuilder();
