@@ -27,9 +27,23 @@ class DivisionFormatterTest {
         steps.add(stepFour);
         steps.add(stepFive);
         divisionResult.setSteps(steps);
-        assertEquals("_78945|4\n" + " 4    |-----\n" + " -    |19736\n" + "_38\n" + " 36\n" + " --\n" + " _29\n"
-                + "  28\n" + "  --\n" + "  _14\n" + "   12\n" + "   --\n" + "   _25\n" + "    24\n" + "    --\n"
-                + "     1", formatter.format(divisionResult));
+        StringBuilder expected = new StringBuilder("_78945|4");
+        expected.append(System.lineSeparator() + " 4    |-----");
+        expected.append(System.lineSeparator() + " -    |19736");
+        expected.append(System.lineSeparator() + "_38");
+        expected.append(System.lineSeparator() + " 36");
+        expected.append(System.lineSeparator() + " --");
+        expected.append(System.lineSeparator() + " _29");
+        expected.append(System.lineSeparator() + "  28");
+        expected.append(System.lineSeparator() + "  --");
+        expected.append(System.lineSeparator() + "  _14");
+        expected.append(System.lineSeparator() + "   12");
+        expected.append(System.lineSeparator() + "   --");
+        expected.append(System.lineSeparator() + "   _25");
+        expected.append(System.lineSeparator() + "    24");
+        expected.append(System.lineSeparator() + "    --");
+        expected.append(System.lineSeparator() + "     1");
+        assertEquals(expected.toString(), formatter.format(divisionResult));
     }
 
     @Test
@@ -45,7 +59,16 @@ class DivisionFormatterTest {
         steps.add(stepTwo);
         steps.add(stepThree);
         divisionResult.setSteps(steps);
-        assertEquals("_1111|11\n" + " 11  |---\n" + " --  |101\n" + "  _1\n" + "   0\n" + "   -\n" + "  _11\n"
-                + "   11\n" + "   --\n" + "    0", formatter.format(divisionResult));
+        StringBuilder expected = new StringBuilder("_1111|11");
+        expected.append(System.lineSeparator() + " 11  |---");
+        expected.append(System.lineSeparator() + " --  |101");
+        expected.append(System.lineSeparator() + "  _1");
+        expected.append(System.lineSeparator() + "   0");
+        expected.append(System.lineSeparator() + "   -");
+        expected.append(System.lineSeparator() + "  _11");
+        expected.append(System.lineSeparator() + "   11");
+        expected.append(System.lineSeparator() + "   --");
+        expected.append(System.lineSeparator() + "    0");
+        assertEquals(expected.toString(), formatter.format(divisionResult));
     }
 }
