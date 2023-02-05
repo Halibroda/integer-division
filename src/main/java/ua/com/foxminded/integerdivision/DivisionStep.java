@@ -17,19 +17,5 @@ public class DivisionStep {
     public int getMultiplication() {
         return multiplication;
     }
-    
-    public boolean equals(Object anObject) {
-        if (this == anObject) {
-            return true;
-        }
-        if (anObject instanceof DivisionStep) {
-            DivisionStep anotherDivisionStep = (DivisionStep) anObject;
-            if (incompleteDividend == anotherDivisionStep.incompleteDividend &&
-                    multiplication == anotherDivisionStep.multiplication) {
-                return true;
-            }
-        }
-        return false;
-    }
 
 }
