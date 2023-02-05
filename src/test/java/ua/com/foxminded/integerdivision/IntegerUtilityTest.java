@@ -17,25 +17,25 @@ class IntegerUtilityTest {
     void lengthOf_threeNumbers_three() {
         assertEquals(3, countLengthOf(123));
     }
-    
-    @Test 
+
+    @Test
     void concatenate_oneEighteen_oneHunderedEighteen() {
         assertEquals(118, concatenate(1, 18));
     }
-    
-    @Test 
+
+    @Test
     void concatenate_elevenEight_oneHunderedEighteen() {
         assertEquals(118, concatenate(11, 8));
     }
-    
-    @Test 
+
+    @Test
     void splitToDigits_someNumbers_arrayOfNumbers() {
-        assertArrayEquals(new int[] {1,2,3,4}, splitToDigits(1234));
+        assertArrayEquals(new int[] { 1, 2, 3, 4 }, splitToDigits(1234));
     }
-    
-    @Test 
+
+    @Test
     void splitToDigits_number_arrayOfOneNumber() {
-        assertArrayEquals(new int[] {1}, splitToDigits(1));
+        assertArrayEquals(new int[] { 1 }, splitToDigits(1));
     }
-    
+
 }

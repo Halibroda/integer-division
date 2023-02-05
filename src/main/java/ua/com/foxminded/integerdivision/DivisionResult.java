@@ -56,7 +56,7 @@ public class DivisionResult {
             if (dividend == anotherDivisionResult.dividend && divisor == anotherDivisionResult.divisor
                     && quotient == anotherDivisionResult.quotient && remainder == anotherDivisionResult.remainder
                     && steps.equals(anotherDivisionResult.steps)) {
-                    return true;
+                return true;
             }
         }
         return false;

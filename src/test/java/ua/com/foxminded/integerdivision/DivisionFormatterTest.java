@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DivisionFormatterTest {
 
     private DivisionFormatter formatter = new DivisionFormatter();
-    
+
     @Test
     void format_divisionResultNumberOne_correctLine() {
         DivisionResult divisionResult = new DivisionResult(78945, 4);
