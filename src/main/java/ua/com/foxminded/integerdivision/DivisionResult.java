@@ -1,6 +1,7 @@
 package ua.com.foxminded.integerdivision;
 
 import java.util.List;
+import java.util.Objects;
 
 public class DivisionResult {
 
@@ -47,19 +48,22 @@ public class DivisionResult {
         return steps;
     }
 
-    public boolean equalTo(Object anObject) {
-        if (this == anObject) {
+    @Override
+    public int hashCode() {
+        return Objects.hash(dividend, divisor, quotient, remainder, steps);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
             return true;
-        }
-        if (anObject instanceof DivisionResult) {
-            DivisionResult anotherDivisionResult = (DivisionResult) anObject;
-            if (dividend == anotherDivisionResult.dividend && divisor == anotherDivisionResult.divisor
-                    && quotient == anotherDivisionResult.quotient && remainder == anotherDivisionResult.remainder
-                    && steps.equals(anotherDivisionResult.steps)) {
-                return true;
-            }
-        }
-        return false;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        DivisionResult other = (DivisionResult) obj;
+        return dividend == other.dividend && divisor == other.divisor && quotient == other.quotient
+                && remainder == other.remainder && steps.equals(other.steps);
     }
 
 }
