@@ -27,22 +27,22 @@ class DivisionFormatterTest {
         steps.add(stepFour);
         steps.add(stepFive);
         divisionResult.setSteps(steps);
-        StringBuilder expected = new StringBuilder("_78945|4");
-        expected.append(System.lineSeparator() + " 4    |-----");
-        expected.append(System.lineSeparator() + " -    |19736");
-        expected.append(System.lineSeparator() + "_38");
-        expected.append(System.lineSeparator() + " 36");
-        expected.append(System.lineSeparator() + " --");
-        expected.append(System.lineSeparator() + " _29");
-        expected.append(System.lineSeparator() + "  28");
-        expected.append(System.lineSeparator() + "  --");
-        expected.append(System.lineSeparator() + "  _14");
-        expected.append(System.lineSeparator() + "   12");
-        expected.append(System.lineSeparator() + "   --");
-        expected.append(System.lineSeparator() + "   _25");
-        expected.append(System.lineSeparator() + "    24");
-        expected.append(System.lineSeparator() + "    --");
-        expected.append(System.lineSeparator() + "     1");
+        StringBuilder expected = new StringBuilder("_78945|4" + System.lineSeparator());
+        expected.append(" 4    |-----" + System.lineSeparator());
+        expected.append(" -    |19736" + System.lineSeparator());
+        expected.append("_38" + System.lineSeparator());
+        expected.append(" 36" + System.lineSeparator());
+        expected.append(" --" + System.lineSeparator());
+        expected.append(" _29" + System.lineSeparator());
+        expected.append("  28" + System.lineSeparator());
+        expected.append("  --" + System.lineSeparator());
+        expected.append("  _14" + System.lineSeparator());
+        expected.append("   12" + System.lineSeparator());
+        expected.append("   --" + System.lineSeparator());
+        expected.append("   _25" + System.lineSeparator());
+        expected.append("    24" + System.lineSeparator());
+        expected.append("    --" + System.lineSeparator());
+        expected.append("     1");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
 
@@ -59,16 +59,16 @@ class DivisionFormatterTest {
         steps.add(stepTwo);
         steps.add(stepThree);
         divisionResult.setSteps(steps);
-        StringBuilder expected = new StringBuilder("_1111|11");
-        expected.append(System.lineSeparator() + " 11  |---");
-        expected.append(System.lineSeparator() + " --  |101");
-        expected.append(System.lineSeparator() + "  _1");
-        expected.append(System.lineSeparator() + "   0");
-        expected.append(System.lineSeparator() + "   -");
-        expected.append(System.lineSeparator() + "  _11");
-        expected.append(System.lineSeparator() + "   11");
-        expected.append(System.lineSeparator() + "   --");
-        expected.append(System.lineSeparator() + "    0");
+        StringBuilder expected = new StringBuilder("_1111|11" + System.lineSeparator());
+        expected.append(" 11  |---" + System.lineSeparator());
+        expected.append(" --  |101" + System.lineSeparator());
+        expected.append("  _1" + System.lineSeparator());
+        expected.append("   0" + System.lineSeparator());
+        expected.append("   -" + System.lineSeparator());
+        expected.append("  _11" + System.lineSeparator());
+        expected.append("   11" + System.lineSeparator());
+        expected.append("   --" + System.lineSeparator());
+        expected.append("    0");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
 }
