@@ -12,7 +12,7 @@ class IntegerDivisionTest {
     private IntegerDivision integerDivision = new IntegerDivision();
 
     @Test
-    void format_divisionResultNumberOne_correctResult() {
+    void divide_divisionResultNumberOne_correctResult() {
         DivisionResult expectedDivisionResult = new DivisionResult(78945, 4);
         expectedDivisionResult.setQuotient(19736);
         expectedDivisionResult.setRemainder(1);
@@ -32,7 +32,7 @@ class IntegerDivisionTest {
     }
 
     @Test
-    void format_divisionResultNumberTwo_correctResult() {
+    void divide_divisionResultNumberTwo_correctResult() {
         DivisionResult expectedDivisionResult = new DivisionResult(1111, 11);
         expectedDivisionResult.setQuotient(101);
         expectedDivisionResult.setRemainder(0);
