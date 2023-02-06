@@ -12,73 +12,43 @@ public class DivisionFormatter {
 
     public String format(DivisionResult result) {
         StringBuilder formattedResult = new StringBuilder();
-        formattedResult.append(calculateFirstLine(result));
-        formattedResult.append(calculateSecondLine(result));
-        formattedResult.append(calculateThirdLine(result));
+        formattedResult.append(formatHeader(result));
         for (int i = 1; i < countLengthOf(result.getQuotient()); i++) {
-            formattedResult.append(calculateFirstSubtractionLine(result, i));
-            formattedResult.append(calculateSecondSubtractLine(result, i));
-            formattedResult.append(calculateThirdSubtractLine(result, i));
+            formattedResult.append(formatStep(result, i));
         }
-        formattedResult.append(calculateLastLine(result));
+        formattedResult.append(formatReminder(result));
         return formattedResult.toString();
     }
 
-    private String calculateFirstLine(DivisionResult result) {
-        return (UNDERSCORE + result.getDividend() + VERTICAL_BAR + result.getDivisor() + NEW_LINE);
-    }
-
-    private String calculateSecondLine(DivisionResult result) {
+    private String formatHeader(DivisionResult result) {
         int dividend = result.getDividend();
         int quotient = result.getQuotient();
         int subtrahend = result.getSteps().get(0).getMultiplication();
         int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(subtrahend);
-        int numberOfHyphen = countLengthOf(quotient);
-        return (WHITESPACE + subtrahend + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
-                + repeat(numberOfHyphen, HYPHEN) + NEW_LINE);
-    }
-
-    private String calculateThirdLine(DivisionResult result) {
-        int dividend = result.getDividend();
-        int quotient = result.getQuotient();
-        int subtrahend = result.getSteps().get(0).getMultiplication();
-        int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(subtrahend);
-        int numberOfHyphen = countLengthOf(subtrahend);
-        return (WHITESPACE + repeat(numberOfHyphen, HYPHEN) + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
+        int numberOfHyphenForQuotient = countLengthOf(quotient);
+        int numberOfHyphenForSubtrahend = countLengthOf(subtrahend);
+        return (UNDERSCORE + result.getDividend() + VERTICAL_BAR + result.getDivisor() + NEW_LINE +
+                WHITESPACE + subtrahend + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
+                + repeat(numberOfHyphenForQuotient, HYPHEN) + NEW_LINE +
+                WHITESPACE + repeat(numberOfHyphenForSubtrahend, HYPHEN) + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
                 + quotient + NEW_LINE);
     }
 
-    private String calculateFirstSubtractionLine(DivisionResult result, int i) {
+    private String formatStep(DivisionResult result, int i) {
         int minuend = result.getSteps().get(i).getIncompleteDividend();
-        int numberOfWhitespaces = countLengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
-        if (i > 0 && result.getSteps().get(i - 1).getMultiplication()
-                - result.getSteps().get(i - 1).getIncompleteDividend() == 0) {
-            numberOfWhitespaces++;
-        }
-        return (repeat(numberOfWhitespaces - 1, WHITESPACE) + UNDERSCORE + minuend + NEW_LINE);
-    }
-
-    private String calculateSecondSubtractLine(DivisionResult result, int i) {
         int subtrahend = result.getSteps().get(i).getMultiplication();
-        int numberOfWhitespaces = countLengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
-        if (i > 0 && result.getSteps().get(i - 1).getMultiplication()
-                - result.getSteps().get(i - 1).getIncompleteDividend() == 0) {
-            numberOfWhitespaces++;
-        }
-        return (repeat(numberOfWhitespaces, WHITESPACE) + subtrahend + NEW_LINE);
-    }
-
-    private String calculateThirdSubtractLine(DivisionResult result, int i) {
         int subtrahendLenght = countLengthOf(result.getSteps().get(i).getMultiplication());
         int numberOfWhitespaces = countLengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
         if (i > 0 && result.getSteps().get(i - 1).getMultiplication()
                 - result.getSteps().get(i - 1).getIncompleteDividend() == 0) {
             numberOfWhitespaces++;
         }
-        return repeat(numberOfWhitespaces, WHITESPACE) + repeat(subtrahendLenght, HYPHEN) + NEW_LINE;
+        return (repeat(numberOfWhitespaces - 1, WHITESPACE) + UNDERSCORE + minuend + NEW_LINE +
+                repeat(numberOfWhitespaces, WHITESPACE) + subtrahend + NEW_LINE +
+                repeat(numberOfWhitespaces, WHITESPACE) + repeat(subtrahendLenght, HYPHEN) + NEW_LINE);
     }
 
-    private String calculateLastLine(DivisionResult result) {
+    private String formatReminder(DivisionResult result) {
         int dividend = result.getDividend();
         int reminder = result.getRemainder();
         int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(reminder);
