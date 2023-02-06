@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 
 class IntegerDivisionTest {
 
+    private IntegerDivision integerDivision = new IntegerDivision();
+    
     @Test
     void format_divisionResultNumberOne_correctResult() {
         DivisionResult expectedDivisionResult = new DivisionResult(78945, 4);
@@ -26,8 +28,7 @@ class IntegerDivisionTest {
         steps.add(stepFour);
         steps.add(stepFive);
         expectedDivisionResult.setSteps(steps);
-        IntegerDivision integerDivision = new IntegerDivision();
-        assertEquals(true, integerDivision.divide(78945, 4).equalTo(expectedDivisionResult));
+        assertEquals(expectedDivisionResult, integerDivision.divide(78945, 4));
     }
 
     @Test
@@ -43,8 +44,7 @@ class IntegerDivisionTest {
         steps.add(stepTwo);
         steps.add(stepThree);
         expectedDivisionResult.setSteps(steps);
-        IntegerDivision integerDivision = new IntegerDivision();
-        assertEquals(true, integerDivision.divide(1111, 11).equalTo(expectedDivisionResult));
+        assertEquals(expectedDivisionResult, integerDivision.divide(1111, 11));
     }
 
 }
