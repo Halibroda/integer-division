@@ -3,6 +3,7 @@ package ua.com.foxminded.integerdivision;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +14,7 @@ class IntegerDivisionTest {
         DivisionResult expectedDivisionResult = new DivisionResult(78945, 4);
         expectedDivisionResult.setQuotient(19736);
         expectedDivisionResult.setRemainder(1);
-        ArrayList<DivisionStep> steps = new ArrayList<>();
+        List<DivisionStep> steps = new ArrayList<>();
         DivisionStep stepOne = new DivisionStep(7, 4);
         DivisionStep stepTwo = new DivisionStep(38, 36);
         DivisionStep stepThree = new DivisionStep(29, 28);
@@ -34,7 +35,7 @@ class IntegerDivisionTest {
         DivisionResult expectedDivisionResult = new DivisionResult(1111, 11);
         expectedDivisionResult.setQuotient(101);
         expectedDivisionResult.setRemainder(0);
-        ArrayList<DivisionStep> steps = new ArrayList<>();
+        List<DivisionStep> steps = new ArrayList<>();
         DivisionStep stepOne = new DivisionStep(11, 11);
         DivisionStep stepTwo = new DivisionStep(1, 0);
         DivisionStep stepThree = new DivisionStep(11, 11);
