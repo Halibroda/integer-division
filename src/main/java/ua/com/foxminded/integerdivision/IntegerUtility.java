@@ -26,7 +26,7 @@ public class IntegerUtility {
     }
 
     public static int concatenate(int number, int digitNumber) {
-        return (int) ((number * Math.pow(10, countLengthOf(digitNumber)) + digitNumber));
+        return (int) (number * Math.pow(10, countLengthOf(digitNumber)) + digitNumber);
     }
 
 }

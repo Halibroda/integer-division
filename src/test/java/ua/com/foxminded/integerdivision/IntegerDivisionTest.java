@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class IntegerDivisionTest {
 
     private IntegerDivision integerDivision = new IntegerDivision();
-    
+
     @Test
     void format_divisionResultNumberOne_correctResult() {
         DivisionResult expectedDivisionResult = new DivisionResult(78945, 4);
