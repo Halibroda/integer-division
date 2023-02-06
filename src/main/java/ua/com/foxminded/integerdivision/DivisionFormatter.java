@@ -27,10 +27,10 @@ public class DivisionFormatter {
         int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(subtrahend);
         int numberOfHyphenForQuotient = countLengthOf(quotient);
         int numberOfHyphenForSubtrahend = countLengthOf(subtrahend);
-        return (UNDERSCORE + result.getDividend() + VERTICAL_BAR + result.getDivisor() + NEW_LINE +
-                WHITESPACE + subtrahend + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
-                + repeat(numberOfHyphenForQuotient, HYPHEN) + NEW_LINE +
-                WHITESPACE + repeat(numberOfHyphenForSubtrahend, HYPHEN) + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
+        return (UNDERSCORE + result.getDividend() + VERTICAL_BAR + result.getDivisor() + NEW_LINE + WHITESPACE
+                + subtrahend + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
+                + repeat(numberOfHyphenForQuotient, HYPHEN) + NEW_LINE + WHITESPACE
+                + repeat(numberOfHyphenForSubtrahend, HYPHEN) + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
                 + quotient + NEW_LINE);
     }
 
@@ -43,9 +43,9 @@ public class DivisionFormatter {
                 - result.getSteps().get(i - 1).getIncompleteDividend() == 0) {
             numberOfWhitespaces++;
         }
-        return (repeat(numberOfWhitespaces - 1, WHITESPACE) + UNDERSCORE + minuend + NEW_LINE +
-                repeat(numberOfWhitespaces, WHITESPACE) + subtrahend + NEW_LINE +
-                repeat(numberOfWhitespaces, WHITESPACE) + repeat(subtrahendLenght, HYPHEN) + NEW_LINE);
+        return (repeat(numberOfWhitespaces - 1, WHITESPACE) + UNDERSCORE + minuend + NEW_LINE
+                + repeat(numberOfWhitespaces, WHITESPACE) + subtrahend + NEW_LINE
+                + repeat(numberOfWhitespaces, WHITESPACE) + repeat(subtrahendLenght, HYPHEN) + NEW_LINE);
     }
 
     private String formatReminder(DivisionResult result) {
