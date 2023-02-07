@@ -9,6 +9,9 @@ public class IntegerDivision {
 
     public DivisionResult divide(int dividend, int divisor) {
         DivisionResult result = new DivisionResult(dividend, divisor);
+        if (divisor==0) {
+            return result;
+        }
         int[] digitsOfDividend = splitToDigits(dividend);
         int firstIncompleteDividendIndex = 1;
         int incompleteDividend = digitsOfDividend[0];
