@@ -74,7 +74,7 @@ class DivisionFormatterTest {
         expected.append("    0");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
-    
+
     @Test
     void format_dividendGraterThenDivisor_correctLine() {
         DivisionResult divisionResult = new DivisionResult(123, 234);
@@ -91,7 +91,7 @@ class DivisionFormatterTest {
         expected.append(" 123");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
-    
+
     @Test
     void format_dividendEqualsDivisor_correctLine() {
         DivisionResult divisionResult = new DivisionResult(7531, 7531);
@@ -108,7 +108,7 @@ class DivisionFormatterTest {
         expected.append("    0");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
-    
+
     @Test
     void format_divisioonByZero_correctLine() {
         DivisionResult divisionResult = new DivisionResult(24680, 0);
