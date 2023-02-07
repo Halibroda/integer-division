@@ -10,6 +10,12 @@ public class IntegerDivision {
     public DivisionResult divide(int dividend, int divisor) {
         DivisionResult result = new DivisionResult(dividend, divisor);
         if (divisor == 0) {
+            result.setQuotient(0);
+            DivisionStep step = new DivisionStep(0, 0);
+            List<DivisionStep> steps = new ArrayList<>();
+            steps.add(step);
+            result.setSteps(steps);
+            result.setRemainder(0);
             return result;
         }
         if (dividend == divisor) {

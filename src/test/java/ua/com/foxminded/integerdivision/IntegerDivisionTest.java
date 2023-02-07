@@ -47,4 +47,39 @@ class IntegerDivisionTest {
         assertEquals(expectedDivisionResult, integerDivision.divide(1111, 11));
     }
 
+    @Test
+    void format_dividendGraterThenDivisor_correctLine() {
+        DivisionResult expectedDivisionResult = new DivisionResult(123, 234);
+        expectedDivisionResult.setQuotient(0);
+        expectedDivisionResult.setRemainder(123);
+        List<DivisionStep> steps = new ArrayList<>();
+        DivisionStep stepOne = new DivisionStep(123, 0);
+        steps.add(stepOne);
+        expectedDivisionResult.setSteps(steps);
+        assertEquals(expectedDivisionResult, integerDivision.divide(123, 234));
+    }
+
+    @Test
+    void format_dividendEqualsDivisor_correctLine() {
+        DivisionResult expectedDivisionResult = new DivisionResult(7531, 7531);
+        expectedDivisionResult.setQuotient(1);
+        expectedDivisionResult.setRemainder(0);
+        List<DivisionStep> steps = new ArrayList<>();
+        DivisionStep stepOne = new DivisionStep(7531, 7531);
+        steps.add(stepOne);
+        expectedDivisionResult.setSteps(steps);
+        assertEquals(expectedDivisionResult, integerDivision.divide(7531, 7531));
+    }
+
+    @Test
+    void format_divisioonByZero_correctLine() {
+        DivisionResult expectedDivisionResult = new DivisionResult(24680, 0);
+        expectedDivisionResult.setQuotient(0);
+        DivisionStep step = new DivisionStep(0, 0);
+        List<DivisionStep> steps = new ArrayList<>();
+        steps.add(step);
+        expectedDivisionResult.setSteps(steps);
+        expectedDivisionResult.setRemainder(0);
+        assertEquals(expectedDivisionResult, integerDivision.divide(24680, 0));
+    }
 }
