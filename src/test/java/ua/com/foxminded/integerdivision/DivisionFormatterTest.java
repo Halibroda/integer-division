@@ -74,4 +74,48 @@ class DivisionFormatterTest {
         expected.append("    0");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
+    
+    @Test
+    void format_dividendGraterThenDivisor_correctLine() {
+        DivisionResult divisionResult = new DivisionResult(123, 234);
+        divisionResult.setQuotient(0);
+        divisionResult.setRemainder(123);
+        List<DivisionStep> steps = new ArrayList<>();
+        DivisionStep stepOne = new DivisionStep(123, 0);
+        steps.add(stepOne);
+        divisionResult.setSteps(steps);
+        StringBuilder expected = new StringBuilder();
+        expected.append("_123|234" + System.lineSeparator());
+        expected.append(" 0  |-" + System.lineSeparator());
+        expected.append(" -  |0" + System.lineSeparator());
+        expected.append(" 123");
+        assertEquals(expected.toString(), formatter.format(divisionResult));
+    }
+    
+    @Test
+    void format_dividendEqualsDivisor_correctLine() {
+        DivisionResult divisionResult = new DivisionResult(7531, 7531);
+        divisionResult.setQuotient(1);
+        divisionResult.setRemainder(0);
+        List<DivisionStep> steps = new ArrayList<>();
+        DivisionStep stepOne = new DivisionStep(7531, 7531);
+        steps.add(stepOne);
+        divisionResult.setSteps(steps);
+        StringBuilder expected = new StringBuilder();
+        expected.append("_7531|7531" + System.lineSeparator());
+        expected.append(" 7531|-" + System.lineSeparator());
+        expected.append(" ----|1" + System.lineSeparator());
+        expected.append("    0");
+        assertEquals(expected.toString(), formatter.format(divisionResult));
+    }
+    
+    @Test
+    void format_divisioonByZero_correctLine() {
+        DivisionResult divisionResult = new DivisionResult(24680, 0);
+        StringBuilder expected = new StringBuilder();
+        expected.append("24680|0" + System.lineSeparator());
+        expected.append("     |ERROR" + System.lineSeparator());
+        expected.append("     |Division by 0");
+        assertEquals(expected.toString(), formatter.format(divisionResult));
+    }
 }
