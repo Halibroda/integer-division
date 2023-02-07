@@ -12,10 +12,15 @@ public class DivisionFormatter {
 
     public String format(DivisionResult result) {
         StringBuilder formattedResult = new StringBuilder();
-        if (result.getQuotient() == 0 || result.getSteps() == null) {
-            formattedResult.append(formatErrorHeader(result));
+        if (result.getDivisor() == 0) {
+            formattedResult.append(formatDivisionByZero(result));
             return formattedResult.toString();
         }
+//        if (result.getDividend() < result.getDivisor()) {
+//            formattedResult.append(formatHeader(result));
+//            formattedResult.append(formatReminder(result));
+//            return formattedResult.toString();
+//        }
         formattedResult.append(formatHeader(result));
         for (int i = 1; i < countLengthOf(result.getQuotient()); i++) {
             formattedResult.append(formatStep(result, i));
@@ -31,11 +36,10 @@ public class DivisionFormatter {
         int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(subtrahend);
         int numberOfHyphenForQuotient = countLengthOf(quotient);
         int numberOfHyphenForSubtrahend = countLengthOf(subtrahend);
-        return (UNDERSCORE + dividend + VERTICAL_BAR + result.getDivisor() + NEW_LINE + WHITESPACE
-                + subtrahend + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
-                + repeat(numberOfHyphenForQuotient, HYPHEN) + NEW_LINE + WHITESPACE
-                + repeat(numberOfHyphenForSubtrahend, HYPHEN) + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
-                + quotient + NEW_LINE);
+        return (UNDERSCORE + dividend + VERTICAL_BAR + result.getDivisor() + NEW_LINE + WHITESPACE + subtrahend
+                + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR + repeat(numberOfHyphenForQuotient, HYPHEN)
+                + NEW_LINE + WHITESPACE + repeat(numberOfHyphenForSubtrahend, HYPHEN)
+                + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR + quotient + NEW_LINE);
     }
 
     private String formatStep(DivisionResult result, int i) {
@@ -59,17 +63,16 @@ public class DivisionFormatter {
         return (repeat(numberOfWhitespaces + 1, WHITESPACE) + reminder);
     }
 
-    private String formatErrorHeader(DivisionResult result) {
+    private String formatDivisionByZero(DivisionResult result) {
         int dividend = result.getDividend();
         int divisor = result.getDivisor();
         int numberOfWhitespaces = countLengthOf(dividend);
-        String errorMassage = "error";
-        int numberOfHyphen = errorMassage.length();
+        String errorMassage = "Division by 0";
         return (dividend + VERTICAL_BAR + divisor + NEW_LINE + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
-                + repeat(numberOfHyphen, HYPHEN) + NEW_LINE + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
+                + "ERROR" + NEW_LINE + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
                 + errorMassage);
     }
-    
+
     private static String repeat(int count, String with) {
         return new String(new char[count]).replace("\0", with);
     }
