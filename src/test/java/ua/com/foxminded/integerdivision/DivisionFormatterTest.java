@@ -28,7 +28,8 @@ class DivisionFormatterTest {
         steps.add(stepFour);
         steps.add(stepFive);
         divisionResult.setSteps(steps);
-        StringBuilder expected = new StringBuilder("_78945|4" + System.lineSeparator());
+        StringBuilder expected = new StringBuilder();
+        expected.append("_78945|4" + System.lineSeparator());
         expected.append(" 4    |-----" + System.lineSeparator());
         expected.append(" -    |19736" + System.lineSeparator());
         expected.append("_38" + System.lineSeparator());
@@ -60,7 +61,8 @@ class DivisionFormatterTest {
         steps.add(stepTwo);
         steps.add(stepThree);
         divisionResult.setSteps(steps);
-        StringBuilder expected = new StringBuilder("_1111|11" + System.lineSeparator());
+        StringBuilder expected = new StringBuilder();
+        expected.append("_1111|11" + System.lineSeparator());
         expected.append(" 11  |---" + System.lineSeparator());
         expected.append(" --  |101" + System.lineSeparator());
         expected.append("  _1" + System.lineSeparator());
