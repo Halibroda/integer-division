@@ -65,9 +65,6 @@ class DivisionFormatterTest {
         expected.append("_1111|11" + System.lineSeparator());
         expected.append(" 11  |---" + System.lineSeparator());
         expected.append(" --  |101" + System.lineSeparator());
-        expected.append("  _1" + System.lineSeparator());
-        expected.append("   0" + System.lineSeparator());
-        expected.append("   -" + System.lineSeparator());
         expected.append("  _11" + System.lineSeparator());
         expected.append("   11" + System.lineSeparator());
         expected.append("   --" + System.lineSeparator());

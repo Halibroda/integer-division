@@ -45,6 +45,9 @@ public class DivisionFormatter {
     private String formatStep(DivisionResult result, int i) {
         int minuend = result.getSteps().get(i).getIncompleteDividend();
         int subtrahend = result.getSteps().get(i).getMultiplication();
+        if (subtrahend == 0) {
+            return "";
+        }
         int subtrahendLenght = countLengthOf(result.getSteps().get(i).getMultiplication());
         int numberOfWhitespaces = countLengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
         if (i > 0 && result.getSteps().get(i - 1).getMultiplication()
@@ -69,8 +72,7 @@ public class DivisionFormatter {
         int numberOfWhitespaces = countLengthOf(dividend);
         String errorMassage = "Division by 0";
         return (dividend + VERTICAL_BAR + divisor + NEW_LINE + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
-                + "ERROR" + NEW_LINE + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
-                + errorMassage);
+                + "ERROR" + NEW_LINE + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR + errorMassage);
     }
 
     private static String repeat(int count, String with) {
