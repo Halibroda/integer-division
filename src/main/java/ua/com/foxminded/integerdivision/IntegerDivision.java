@@ -33,8 +33,8 @@ public class IntegerDivision {
         int firstIncompleteDividendIndex = 1;
         int incompleteDividend = digitsOfDividend[0];
         while (incompleteDividend / divisor == 0) {
-            firstIncompleteDividendIndex++;
             incompleteDividend = concatenate(incompleteDividend, digitsOfDividend[firstIncompleteDividendIndex]);
+            firstIncompleteDividendIndex++;
         }
         int quotient = incompleteDividend / divisor;
         int reminder = incompleteDividend % divisor;
