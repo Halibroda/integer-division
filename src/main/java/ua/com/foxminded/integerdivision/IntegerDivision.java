@@ -18,22 +18,15 @@ public class IntegerDivision {
             result.setRemainder(0);
             return result;
         }
-        if (dividend == divisor) {
-            result.setQuotient(1);
-            DivisionStep step = new DivisionStep(dividend, divisor);
+        if (countLengthOf(dividend) <= countLengthOf(divisor)) {
+            int quotient = dividend / divisor;
+            result.setQuotient(quotient);
+            int multiplication = quotient * divisor;
+            DivisionStep step = new DivisionStep(dividend, multiplication);
             List<DivisionStep> steps = new ArrayList<>();
             steps.add(step);
             result.setSteps(steps);
-            result.setRemainder(0);
-            return result;
-        }
-        if (dividend < divisor) {
-            result.setQuotient(0);
-            DivisionStep step = new DivisionStep(dividend, 0);
-            List<DivisionStep> steps = new ArrayList<>();
-            steps.add(step);
-            result.setSteps(steps);
-            result.setRemainder(dividend);
+            result.setRemainder(dividend - multiplication);
             return result;
         }
         int[] digitsOfDividend = splitToDigits(dividend);
