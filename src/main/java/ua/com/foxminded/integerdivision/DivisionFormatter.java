@@ -28,14 +28,20 @@ public class DivisionFormatter {
         int dividend = result.getDividend();
         int divisor = result.getDivisor();
         int quotient = result.getQuotient();
+        int minuend = result.getSteps().get(0).getIncompleteDividend();
         int subtrahend = result.getSteps().get(0).getMultiplication();
-        int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(subtrahend);
-        int numberOfHyphenForQuotient = countLengthOf(quotient) <= countLengthOf(divisor) ? countLengthOf(divisor) : countLengthOf(quotient);
-        int numberOfHyphenForSubtrahend = countLengthOf(subtrahend);
-        return (UNDERSCORE + dividend + VERTICAL_BAR + divisor + NEW_LINE + WHITESPACE + subtrahend
-                + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR + repeat(numberOfHyphenForQuotient, HYPHEN)
-                + NEW_LINE + WHITESPACE + repeat(numberOfHyphenForSubtrahend, HYPHEN)
-                + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR + quotient + NEW_LINE);
+        int numberOfWhitespacesBeforeSubtrahend = countLengthOf(minuend) - countLengthOf(subtrahend) + 1;
+        int numberOfWhitespacesAfterSubtrahend = 1 + countLengthOf(dividend) - countLengthOf(subtrahend)
+                - numberOfWhitespacesBeforeSubtrahend;
+        int numberOfHyphenForQuotient = countLengthOf(quotient) <= countLengthOf(divisor) ? countLengthOf(divisor)
+                : countLengthOf(quotient);
+        int numberOfHyphenForSubtrahend = countLengthOf(minuend) - countLengthOf(subtrahend) + countLengthOf(subtrahend);
+        return (UNDERSCORE + dividend + VERTICAL_BAR + divisor + NEW_LINE
+                + repeat(numberOfWhitespacesBeforeSubtrahend, WHITESPACE) + subtrahend
+                + repeat(numberOfWhitespacesAfterSubtrahend, WHITESPACE) + VERTICAL_BAR
+                + repeat(numberOfHyphenForQuotient, HYPHEN) + NEW_LINE
+                + WHITESPACE + repeat(numberOfHyphenForSubtrahend, HYPHEN)
+                + repeat(numberOfWhitespacesAfterSubtrahend, WHITESPACE) + VERTICAL_BAR + quotient + NEW_LINE);
     }
 
     private String formatStep(DivisionResult result, int i) {
