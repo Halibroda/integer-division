@@ -71,6 +71,45 @@ class DivisionFormatterTest {
         expected.append("    0");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
+    
+    @Test
+    void format_divisionResultNumberThree_correctLine() {
+        DivisionResult divisionResult = new DivisionResult(7897, 456);
+        divisionResult.setQuotient(17);
+        divisionResult.setRemainder(225);
+        List<DivisionStep> steps = new ArrayList<>();
+        DivisionStep stepOne = new DivisionStep(789, 456);
+        DivisionStep stepTwo = new DivisionStep(3417, 3192);
+        steps.add(stepOne);
+        steps.add(stepTwo);
+        divisionResult.setSteps(steps);
+        StringBuilder expected = new StringBuilder();
+        expected.append("_7897|456" + System.lineSeparator());
+        expected.append(" 456 |---" + System.lineSeparator());
+        expected.append(" --- |17" + System.lineSeparator());
+        expected.append("_3417" + System.lineSeparator());
+        expected.append(" 3192" + System.lineSeparator());
+        expected.append(" ----" + System.lineSeparator());
+        expected.append("  225");
+        assertEquals(expected.toString(), formatter.format(divisionResult));
+    }
+    
+    @Test
+    void format_divisionResultNumberFour_correctLine() {
+        DivisionResult divisionResult = new DivisionResult(134, 98);
+        divisionResult.setQuotient(1);
+        divisionResult.setRemainder(36);
+        List<DivisionStep> steps = new ArrayList<>();
+        DivisionStep stepOne = new DivisionStep(134, 98);
+        steps.add(stepOne);
+        divisionResult.setSteps(steps);
+        StringBuilder expected = new StringBuilder();
+        expected.append("_134|98" + System.lineSeparator());
+        expected.append("  98|--" + System.lineSeparator());
+        expected.append(" ---|1" + System.lineSeparator());
+        expected.append("  36");
+        assertEquals(expected.toString(), formatter.format(divisionResult));
+    }
 
     @Test
     void format_dividendGraterThenDivisor_correctLine() {
@@ -83,8 +122,8 @@ class DivisionFormatterTest {
         divisionResult.setSteps(steps);
         StringBuilder expected = new StringBuilder();
         expected.append("_123|234" + System.lineSeparator());
-        expected.append(" 0  |---" + System.lineSeparator());
-        expected.append(" -  |0" + System.lineSeparator());
+        expected.append("   0|---" + System.lineSeparator());
+        expected.append(" ---|0" + System.lineSeparator());
         expected.append(" 123");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
@@ -107,7 +146,7 @@ class DivisionFormatterTest {
     }
 
     @Test
-    void format_divisioonByZero_correctLine() {
+    void format_divisioonByZero_errorResultLine() {
         DivisionResult divisionResult = new DivisionResult(24680, 0);
         StringBuilder expected = new StringBuilder();
         expected.append("24680|0" + System.lineSeparator());
