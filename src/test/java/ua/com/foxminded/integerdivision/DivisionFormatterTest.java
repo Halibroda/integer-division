@@ -71,7 +71,7 @@ class DivisionFormatterTest {
         expected.append("    0");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
-    
+
     @Test
     void format_divisionResultNumberThree_correctLine() {
         DivisionResult divisionResult = new DivisionResult(7897, 456);
@@ -79,7 +79,7 @@ class DivisionFormatterTest {
         divisionResult.setRemainder(225);
         List<DivisionStep> steps = new ArrayList<>();
         DivisionStep stepOne = new DivisionStep(789, 456);
-        DivisionStep stepTwo = new DivisionStep(3417, 3192);
+        DivisionStep stepTwo = new DivisionStep(3337, 3192);
         steps.add(stepOne);
         steps.add(stepTwo);
         divisionResult.setSteps(steps);
@@ -87,13 +87,13 @@ class DivisionFormatterTest {
         expected.append("_7897|456" + System.lineSeparator());
         expected.append(" 456 |---" + System.lineSeparator());
         expected.append(" --- |17" + System.lineSeparator());
-        expected.append("_3417" + System.lineSeparator());
+        expected.append("_3337" + System.lineSeparator());
         expected.append(" 3192" + System.lineSeparator());
         expected.append(" ----" + System.lineSeparator());
         expected.append("  225");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
-    
+
     @Test
     void format_divisionResultNumberFour_correctLine() {
         DivisionResult divisionResult = new DivisionResult(134, 98);
@@ -108,6 +108,33 @@ class DivisionFormatterTest {
         expected.append("  98|--" + System.lineSeparator());
         expected.append(" ---|1" + System.lineSeparator());
         expected.append("  36");
+        assertEquals(expected.toString(), formatter.format(divisionResult));
+    }
+
+    @Test
+    void format_divisionResultNumberFive_correctLine() {
+        DivisionResult divisionResult = new DivisionResult(86841, 694);
+        divisionResult.setQuotient(125);
+        divisionResult.setRemainder(91);
+        List<DivisionStep> steps = new ArrayList<>();
+        DivisionStep stepOne = new DivisionStep(868, 694);
+        DivisionStep stepTwo = new DivisionStep(1744, 1388);
+        DivisionStep stepThree = new DivisionStep(3561, 3470);
+        steps.add(stepOne);
+        steps.add(stepTwo);
+        steps.add(stepThree);
+        divisionResult.setSteps(steps);
+        StringBuilder expected = new StringBuilder();
+        expected.append("_86841|694" + System.lineSeparator());
+        expected.append(" 694  |---" + System.lineSeparator());
+        expected.append(" ---  |125" + System.lineSeparator());
+        expected.append("_1744" + System.lineSeparator());
+        expected.append(" 1388" + System.lineSeparator());
+        expected.append(" ----" + System.lineSeparator());
+        expected.append(" _3561" + System.lineSeparator());
+        expected.append("  3470" + System.lineSeparator());
+        expected.append("  ----" + System.lineSeparator());
+        expected.append("    91");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
 

@@ -31,17 +31,17 @@ public class DivisionFormatter {
         int minuend = result.getSteps().get(0).getIncompleteDividend();
         int subtrahend = result.getSteps().get(0).getMultiplication();
         int numberOfWhitespacesBeforeSubtrahend = countLengthOf(minuend) - countLengthOf(subtrahend) + 1;
-        int numberOfWhitespacesAfterSubtrahend = 1 + countLengthOf(dividend) - countLengthOf(subtrahend)
-                - numberOfWhitespacesBeforeSubtrahend;
+        int numberOfWhitespacesAfterSubtrahend = countLengthOf(dividend) - countLengthOf(minuend);
         int numberOfHyphenForQuotient = countLengthOf(quotient) <= countLengthOf(divisor) ? countLengthOf(divisor)
                 : countLengthOf(quotient);
-        int numberOfHyphenForSubtrahend = countLengthOf(minuend) - countLengthOf(subtrahend) + countLengthOf(subtrahend);
+        int numberOfHyphenForSubtrahend = countLengthOf(minuend) - countLengthOf(subtrahend)
+                + countLengthOf(subtrahend);
         return (UNDERSCORE + dividend + VERTICAL_BAR + divisor + NEW_LINE
                 + repeat(numberOfWhitespacesBeforeSubtrahend, WHITESPACE) + subtrahend
                 + repeat(numberOfWhitespacesAfterSubtrahend, WHITESPACE) + VERTICAL_BAR
-                + repeat(numberOfHyphenForQuotient, HYPHEN) + NEW_LINE
-                + WHITESPACE + repeat(numberOfHyphenForSubtrahend, HYPHEN)
-                + repeat(numberOfWhitespacesAfterSubtrahend, WHITESPACE) + VERTICAL_BAR + quotient + NEW_LINE);
+                + repeat(numberOfHyphenForQuotient, HYPHEN) + NEW_LINE + WHITESPACE
+                + repeat(numberOfHyphenForSubtrahend, HYPHEN) + repeat(numberOfWhitespacesAfterSubtrahend, WHITESPACE)
+                + VERTICAL_BAR + quotient + NEW_LINE);
     }
 
     private String formatStep(DivisionResult result, int i) {
@@ -51,7 +51,8 @@ public class DivisionFormatter {
             return "";
         }
         int subtrahendLenght = countLengthOf(result.getSteps().get(i).getMultiplication());
-        int numberOfWhitespaces = countLengthOf(result.getSteps().get(0).getIncompleteDividend()) + i - 1;
+        int numberOfWhitespaces = 1 + countLengthOf(result.getDividend()) - (result.getSteps().size() - 1 - i)
+                - countLengthOf(minuend);
         if (i > 0 && result.getSteps().get(i - 1).getMultiplication()
                 - result.getSteps().get(i - 1).getIncompleteDividend() == 0) {
             numberOfWhitespaces++;
