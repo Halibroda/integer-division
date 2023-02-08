@@ -16,11 +16,6 @@ public class DivisionFormatter {
             formattedResult.append(formatDivisionByZero(result));
             return formattedResult.toString();
         }
-//        if (result.getDividend() < result.getDivisor()) {
-//            formattedResult.append(formatHeader(result));
-//            formattedResult.append(formatReminder(result));
-//            return formattedResult.toString();
-//        }
         formattedResult.append(formatHeader(result));
         for (int i = 1; i < countLengthOf(result.getQuotient()); i++) {
             formattedResult.append(formatStep(result, i));
@@ -31,12 +26,13 @@ public class DivisionFormatter {
 
     private String formatHeader(DivisionResult result) {
         int dividend = result.getDividend();
+        int divisor = result.getDivisor();
         int quotient = result.getQuotient();
         int subtrahend = result.getSteps().get(0).getMultiplication();
         int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(subtrahend);
-        int numberOfHyphenForQuotient = countLengthOf(quotient);
+        int numberOfHyphenForQuotient = countLengthOf(quotient) <= countLengthOf(divisor) ? countLengthOf(divisor) : countLengthOf(quotient);
         int numberOfHyphenForSubtrahend = countLengthOf(subtrahend);
-        return (UNDERSCORE + dividend + VERTICAL_BAR + result.getDivisor() + NEW_LINE + WHITESPACE + subtrahend
+        return (UNDERSCORE + dividend + VERTICAL_BAR + divisor + NEW_LINE + WHITESPACE + subtrahend
                 + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR + repeat(numberOfHyphenForQuotient, HYPHEN)
                 + NEW_LINE + WHITESPACE + repeat(numberOfHyphenForSubtrahend, HYPHEN)
                 + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR + quotient + NEW_LINE);

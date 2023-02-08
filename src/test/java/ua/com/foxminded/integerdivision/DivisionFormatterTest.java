@@ -83,7 +83,7 @@ class DivisionFormatterTest {
         divisionResult.setSteps(steps);
         StringBuilder expected = new StringBuilder();
         expected.append("_123|234" + System.lineSeparator());
-        expected.append(" 0  |-" + System.lineSeparator());
+        expected.append(" 0  |---" + System.lineSeparator());
         expected.append(" -  |0" + System.lineSeparator());
         expected.append(" 123");
         assertEquals(expected.toString(), formatter.format(divisionResult));
@@ -100,7 +100,7 @@ class DivisionFormatterTest {
         divisionResult.setSteps(steps);
         StringBuilder expected = new StringBuilder();
         expected.append("_7531|7531" + System.lineSeparator());
-        expected.append(" 7531|-" + System.lineSeparator());
+        expected.append(" 7531|----" + System.lineSeparator());
         expected.append(" ----|1" + System.lineSeparator());
         expected.append("    0");
         assertEquals(expected.toString(), formatter.format(divisionResult));
