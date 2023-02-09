@@ -13,8 +13,7 @@ public class DivisionFormatter {
     public String format(DivisionResult result) {
         StringBuilder formattedResult = new StringBuilder();
         if (result.getDivisor() == 0) {
-            formattedResult.append(formatDivisionByZero(result));
-            return formattedResult.toString();
+            throw new ArithmeticException("Division by zero");
         }
         formattedResult.append(formatHeader(result));
         for (int i = 1; i < countLengthOf(result.getQuotient()); i++) {
@@ -67,15 +66,6 @@ public class DivisionFormatter {
         int reminder = result.getRemainder();
         int numberOfWhitespaces = countLengthOf(dividend) - countLengthOf(reminder);
         return (repeat(numberOfWhitespaces + 1, WHITESPACE) + reminder);
-    }
-
-    private String formatDivisionByZero(DivisionResult result) {
-        int dividend = result.getDividend();
-        int divisor = result.getDivisor();
-        int numberOfWhitespaces = countLengthOf(dividend);
-        String errorMassage = "Division by 0";
-        return (dividend + VERTICAL_BAR + divisor + NEW_LINE + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR
-                + "ERROR" + NEW_LINE + repeat(numberOfWhitespaces, WHITESPACE) + VERTICAL_BAR + errorMassage);
     }
 
     private static String repeat(int count, String with) {

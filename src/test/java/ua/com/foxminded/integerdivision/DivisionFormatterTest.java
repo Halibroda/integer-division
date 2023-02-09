@@ -175,10 +175,7 @@ class DivisionFormatterTest {
     @Test
     void format_divisioonByZero_errorResultLine() {
         DivisionResult divisionResult = new DivisionResult(24680, 0);
-        StringBuilder expected = new StringBuilder();
-        expected.append("24680|0" + System.lineSeparator());
-        expected.append("     |ERROR" + System.lineSeparator());
-        expected.append("     |Division by 0");
-        assertEquals(expected.toString(), formatter.format(divisionResult));
+        ArithmeticException thrown = assertThrows(ArithmeticException.class, () -> formatter.format(divisionResult));
+        assertEquals("Division by zero", thrown.getMessage());
     }
 }

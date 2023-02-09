@@ -48,7 +48,7 @@ class IntegerDivisionTest {
     }
 
     @Test
-    void format_dividendGraterThenDivisor_correctLine() {
+    void divide_dividendGraterThenDivisor_correctLine() {
         DivisionResult expectedDivisionResult = new DivisionResult(123, 234);
         expectedDivisionResult.setQuotient(0);
         expectedDivisionResult.setRemainder(123);
@@ -60,7 +60,7 @@ class IntegerDivisionTest {
     }
 
     @Test
-    void format_dividendEqualsDivisor_correctLine() {
+    void divide_dividendEqualsDivisor_correctLine() {
         DivisionResult expectedDivisionResult = new DivisionResult(7531, 7531);
         expectedDivisionResult.setQuotient(1);
         expectedDivisionResult.setRemainder(0);
@@ -72,14 +72,8 @@ class IntegerDivisionTest {
     }
 
     @Test
-    void format_divisioonByZero_correctLine() {
-        DivisionResult expectedDivisionResult = new DivisionResult(24680, 0);
-        expectedDivisionResult.setQuotient(0);
-        DivisionStep step = new DivisionStep(0, 0);
-        List<DivisionStep> steps = new ArrayList<>();
-        steps.add(step);
-        expectedDivisionResult.setSteps(steps);
-        expectedDivisionResult.setRemainder(0);
-        assertEquals(expectedDivisionResult, integerDivision.divide(24680, 0));
+    void divide_divisioonByZero_correctLine() {
+        ArithmeticException thrown = assertThrows(ArithmeticException.class, () -> integerDivision.divide(1, 0));
+        assertEquals("Division by zero", thrown.getMessage());
     }
 }
