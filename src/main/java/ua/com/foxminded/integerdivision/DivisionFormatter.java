@@ -52,10 +52,6 @@ public class DivisionFormatter {
         int subtrahendLenght = countLengthOf(result.getSteps().get(i).getMultiplication());
         int numberOfWhitespaces = 1 + countLengthOf(result.getDividend()) - (result.getSteps().size() - 1 - i)
                 - countLengthOf(minuend);
-        if (i > 0 && result.getSteps().get(i - 1).getMultiplication()
-                - result.getSteps().get(i - 1).getIncompleteDividend() == 0) {
-            numberOfWhitespaces++;
-        }
         return (repeat(numberOfWhitespaces - 1, WHITESPACE) + UNDERSCORE + minuend + NEW_LINE
                 + repeat(numberOfWhitespaces, WHITESPACE) + subtrahend + NEW_LINE
                 + repeat(numberOfWhitespaces, WHITESPACE) + repeat(subtrahendLenght, HYPHEN) + NEW_LINE);

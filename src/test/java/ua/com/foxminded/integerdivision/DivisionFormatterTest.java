@@ -139,6 +139,28 @@ class DivisionFormatterTest {
     }
 
     @Test
+    void format_divisionResultNumberSix_correctLine() {
+        DivisionResult divisionResult = new DivisionResult(12, 1);
+        divisionResult.setQuotient(12);
+        divisionResult.setRemainder(0);
+        List<DivisionStep> steps = new ArrayList<>();
+        DivisionStep stepOne = new DivisionStep(1, 1);
+        DivisionStep stepTwo = new DivisionStep(2, 2);
+        steps.add(stepOne);
+        steps.add(stepTwo);
+        divisionResult.setSteps(steps);
+        StringBuilder expected = new StringBuilder();
+        expected.append("_12|1" + System.lineSeparator());
+        expected.append(" 1 |--" + System.lineSeparator());
+        expected.append(" - |12" + System.lineSeparator());
+        expected.append(" _2" + System.lineSeparator());
+        expected.append("  2" + System.lineSeparator());
+        expected.append("  -" + System.lineSeparator());
+        expected.append("  0");
+        assertEquals(expected.toString(), formatter.format(divisionResult));
+    }
+    
+    @Test
     void format_dividendGraterThenDivisor_correctLine() {
         DivisionResult divisionResult = new DivisionResult(123, 234);
         divisionResult.setQuotient(0);
