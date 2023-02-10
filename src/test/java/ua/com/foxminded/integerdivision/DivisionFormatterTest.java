@@ -159,7 +159,7 @@ class DivisionFormatterTest {
         expected.append("  0");
         assertEquals(expected.toString(), formatter.format(divisionResult));
     }
-    
+
     @Test
     void format_dividendGraterThenDivisor_correctLine() {
         DivisionResult divisionResult = new DivisionResult(123, 234);
